@@ -1,7 +1,7 @@
 // Local demo or a read-only loopback feed. No state persists across reloads.
 'use strict';
 const sample = [
-  {"name":"Nova", "room":"code", "project":"Lunar Atlas", "step":"test"},
+  {"name":"daf_tools", "room":"code", "project":"Lunar Atlas", "step":"test"},
   {"name":"Pico", "room":"research", "project":"Tide Tables", "step":"read"},
   {"name":"Echo", "room":"lead", "project":"Orbit", "step":"idle"},
   {"name":"Sage", "room":"write", "project":"Field Guide", "step":"idle"},

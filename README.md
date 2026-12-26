@@ -41,7 +41,7 @@ The badge switches to **LIVE**. Save the file with a different `step` to see an 
 
 ```json
 [
-  {"name":"Nova", "room":"code", "project":"Lunar Atlas", "step":"test"},
+  {"name":"daf_tools", "room":"code", "project":"Lunar Atlas", "step":"test"},
   {"name":"Kite", "room":"kanban", "project":"Mission Board", "step":"idle"}
 ]
 ```

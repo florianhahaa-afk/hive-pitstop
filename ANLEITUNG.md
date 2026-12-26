@@ -45,7 +45,7 @@ Nur der Start mit `#live` an dieser Adresse aktiviert die Live-Ansicht. Beim Wec
 
 ```json
 [
-  {"name":"Nova", "room":"code", "project":"Lunar Atlas", "step":"test"},
+  {"name":"daf_tools", "room":"code", "project":"Lunar Atlas", "step":"test"},
   {"name":"Kite", "room":"kanban", "project":"Mission Board", "step":"idle"}
 ]
 ```
