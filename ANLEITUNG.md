@@ -4,7 +4,7 @@
 
 Ein bis sieben Agenten, Skripte oder Aufgaben teilen sich eine Lounge. Sobald jemand arbeitet, erscheint ein Büro mit Projektname und eigenem Weg. Ein Klick zeigt den gemeldeten Schritt. Wenn die Arbeit endet, kehrt die Figur in den Pit Stop zurück.
 
-![Pit Stop mit zwei aktiven Büros](docs/overview.png)
+![Pit Stop mit zwei aktiven Büros](docs/daf_tools-overview.png)
 
 ## Ohne Installation ausprobieren
 
@@ -16,7 +16,7 @@ Die Demo nutzt erfundene Namen und Aufträge. Sie startet keine KI und steuert k
 
 | Pause | Sieben Büros |
 | --- | --- |
-| ![Alle im Pit Stop](docs/lounge.png) | ![Alle bei der Arbeit](docs/team.png) |
+| ![Alle im Pit Stop](docs/daf_tools-lounge.png) | ![Alle bei der Arbeit](docs/daf_tools-team.png) |
 
 ## Eigene Daten lokal anzeigen
 
@@ -61,7 +61,7 @@ UTF-8, maximal 16 KiB, eine Liste mit 1–7 Einträgen. Pro Eintrag genau diese 
 
 Ein einziges Programm sollte den vollständigen Stand bei Änderungen und mindestens alle zehn Sekunden als neue Datei schreiben und die alte in einem Schritt ersetzen. Nur aktualisieren, solange der Stand wirklich bestätigt ist. Namen und Reihenfolge stabil halten. Bei doppelten Namen, falschem Format, Zeitstempeln in der Zukunft oder veraltetem Stand leert sich die Ansicht. Die Detailansicht zeigt die letzten fünf beobachteten Schritte des aktuellen Projekts mit lokaler Beobachtungszeit, keine Terminalaufzeichnung.
 
-![Beispiel für einen gemeldeten Testschritt](docs/detail.png)
+![Beispiel für einen gemeldeten Testschritt](docs/daf_tools-detail.png)
 
 ## Datenschutz und Prüfung
 

@@ -4,7 +4,7 @@
 
 [Deutsche Anleitung](ANLEITUNG.md) · [Local status format](#connect-your-own-tools) · [Privacy](#privacy)
 
-![Two project offices connected to the central lounge, with five idle robots](docs/overview.png)
+![Two project offices connected to the central lounge, with five idle robots](docs/daf_tools-overview.png)
 
 ## Try it in a minute
 
@@ -16,7 +16,7 @@ These are fictional examples. The buttons only change the demo; they never start
 
 | Between assignments | All seven at work |
 | --- | --- |
-| ![Seven robots in the lounge](docs/lounge.png) | ![Seven themed offices](docs/team.png) |
+| ![Seven robots in the lounge](docs/daf_tools-lounge.png) | ![Seven themed offices](docs/daf_tools-team.png) |
 
 ## Connect your own tools
 
@@ -52,7 +52,7 @@ The badge switches to **LIVE**. Save the file with a different `step` to see an 
 - `step`: `idle` for the lounge; `read`, `plan`, `build`, `write`, `test`, `review`, `sort` or `link` for work.
 - Use one writer. Replace the file atomically on changes and refresh it every 10 seconds **only while the source can confirm the state**. The browser polls roughly every two seconds. Invalid, stale or future-dated snapshots do not count as work. Times are local observation times, not task start times. The detail view keeps the last five observed step changes for the current project in memory.
 
-![A detail view with a public project alias and a test step](docs/detail.png)
+![A detail view with a public project alias and a test step](docs/daf_tools-detail.png)
 
 ### Privacy
 
