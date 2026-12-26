@@ -1,0 +1,15 @@
+# Only intentionally public files belong in this repository.
+*
+!.gitignore
+!README.md
+!ANLEITUNG.md
+!index.html
+!style.css
+!app.js
+!example.json
+!server.py
+!test_server.py
+!art/
+!art/*.webp
+!docs/
+!docs/*.png

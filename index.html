@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIVE · Pit Stop</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1><span>⬡</span> HIVE</h1>
+    <strong id="source"></strong><div id="summary" aria-live="polite"></div>
+    <nav id="controls"><button id="rest"></button><button id="less">−</button><button id="more">+</button></nav>
+    <button id="language">DE</button>
+  </header>
+  <main id="map"><img id="pit" src="art/pit.webp" alt="The Pit Stop"></main>
+  <footer id="crew"></footer>
+  <dialog id="detail" aria-labelledby="title">
+    <button id="close" autofocus></button>
+    <div class="spread"><img id="art" alt=""><section>
+      <div id="kind"></div><h2 id="title"></h2><p id="project"></p>
+      <div class="panel"><b id="step"></b><ol id="history"></ol></div>
+      <p id="hint"></p>
+    </section></div>
+  </dialog>
+</body>
+</html>

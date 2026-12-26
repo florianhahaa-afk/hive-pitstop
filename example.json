@@ -1,0 +1,9 @@
+[
+  {"name":"Nova", "room":"code", "project":"Lunar Atlas", "step":"test"},
+  {"name":"Pico", "room":"research", "project":"Tide Tables", "step":"read"},
+  {"name":"Echo", "room":"lead", "project":"Orbit", "step":"idle"},
+  {"name":"Sage", "room":"write", "project":"Field Guide", "step":"idle"},
+  {"name":"Iris", "room":"qa", "project":"Star Map", "step":"idle"},
+  {"name":"Kite", "room":"kanban", "project":"Mission Board", "step":"idle"},
+  {"name":"Luma", "room":"vault", "project":"Sky Notes", "step":"idle"}
+]

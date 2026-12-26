@@ -1,0 +1,64 @@
+"""Run with python -m unittest. No existing data or credentials required."""
+import json
+from pathlib import Path
+import tempfile
+import threading
+import time
+import unittest
+from http.client import HTTPConnection
+
+import server
+
+
+class TestBoard(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.file = Path(tmp.name) / 'board.json'
+        self.board = json.loads(Path(__file__).with_name('example.json').read_text(encoding='utf8'))
+        self.file.write_text(json.dumps(self.board), encoding='utf8')
+        self.http = server.create(self.file, port=0)
+        threading.Thread(target=self.http.serve_forever, kwargs={'poll_interval': .02}, daemon=True).start()
+        self.addCleanup(self.http.server_close)
+        self.addCleanup(self.http.shutdown)
+
+    def get(self, url='/state', **extra):
+        conn = HTTPConnection(*self.http.server_address, timeout=3)
+        headers = {'X-Board': '1', **extra}
+        try:
+            conn.request('GET', url, headers=headers)
+            res = conn.getresponse()
+            return res.status, res.read()
+        finally:
+            conn.close()
+
+    def test_round_trip(self):
+        code, data = self.get()
+        self.assertEqual(code, 200)
+        self.assertEqual(json.loads(data)['team'], self.board)
+        self.assertEqual(self.get('/')[0], 200)
+        self.assertEqual(self.get('/art/pit.webp')[0], 200)
+
+    def test_not_a_directory_server(self):
+        for path in ['/server.py', '/board.json', '/../example.json', '/art/../server.py']:
+            self.assertEqual(self.get(path)[0], 404)
+        for header in [{'Host': 'other.invalid'}, {'X-Board': ''}, {'Sec-Fetch-Site': 'cross-site'}]:
+            self.assertEqual(self.get(**header)[0], 403)
+
+    def test_invalid_is_never_echoed(self):
+        for bad in [dict(command='CANARY'), dict(step='CANARY'), dict(name='<CANARY>')]:
+            self.file.write_text(json.dumps([{**self.board[0], **bad}]), encoding='utf8')
+            code, data = self.get()
+            self.assertEqual(code, 503)
+            self.assertNotIn(b'CANARY', data)
+
+    def test_expiry(self):
+        self.assertIsNone(server.snapshot(self.file, time.time()+31))
+        self.assertIsNone(server.snapshot(self.file, time.time()-2))
+
+    def test_duplicates_and_bounds(self):
+        for bad in [[], self.board*8, [self.board[0]]*2, [{}], None, ['x']]:
+            self.file.write_text(json.dumps(bad), encoding='utf8')
+            self.assertEqual(self.get()[0], 503)
+        self.file.write_bytes(b' ' * 17000)
+        self.assertEqual(self.get()[0], 503)

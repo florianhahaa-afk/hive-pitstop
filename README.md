@@ -1,0 +1,65 @@
+# HIVE · Pit Stop
+
+**See who’s working without streaming anyone’s terminal.** A local dashboard for one to seven agents, scripts or jobs. Idle teammates gather in a lounge. When work starts, a bridge and a project office appear. Open an office to see the current step and recent changes.
+
+[Deutsche Anleitung](ANLEITUNG.md) · [Local status format](#connect-your-own-tools) · [Privacy](#privacy)
+
+![Two project offices connected to the central lounge, with five idle robots](docs/overview.png)
+
+## Try it in a minute
+
+1. On GitHub choose **Code → Download ZIP** and extract the whole folder.
+2. Open **`index.html`** in a modern browser. Keep `app.js`, `style.css` and `art/` beside it. No build, account, model, install or network connection is needed for the demo.
+3. Click **+** or **−** to change the number of offices. **All back** sends everyone to the lounge. Click a room or name for details, **Esc** to return, **DE** for German. The app respects reduced motion.
+
+These are fictional examples. The buttons only change the demo; they never start or stop real processes.
+
+| Between assignments | All seven at work |
+| --- | --- |
+| ![Seven robots in the lounge](docs/lounge.png) | ![Seven themed offices](docs/team.png) |
+
+## Connect your own tools
+
+Optional. Use Python 3.10+ and a trusted personal computer. There are no pip dependencies. The viewer **does not discover agents**. Your tool writes a dedicated JSON file; a read-only server on the same computer displays it. The field names and values are independent of any agent framework.
+
+In a terminal in the extracted folder:
+
+```sh
+python -c "from shutil import copyfile; copyfile('example.json', 'board.local.json')"
+python server.py board.local.json
+```
+
+Use `python3` on systems where `python` is not available, or `py -3` on Windows. The copy command replaces `board.local.json`: use it only for the initial example. Open this address **in a new tab**:
+
+```text
+http://127.0.0.1:8765/#live
+```
+
+The badge switches to **LIVE**. Save the file with a different `step` to see an update. With no fresh write for 30 seconds the board clears to **NO DATA**. This is intentional. Save a valid snapshot again to recover. Stop the server with **Ctrl+C**. Opening the page without `#live` starts the offline demo; reload after changing modes.
+
+### Snapshot contract
+
+```json
+[
+  {"name":"Nova", "room":"code", "project":"Lunar Atlas", "step":"test"},
+  {"name":"Kite", "room":"kanban", "project":"Mission Board", "step":"idle"}
+]
+```
+
+- Write a complete UTF-8 array, 1–7 rows, at most 16 KiB, exactly four keys per row. See [example.json](example.json).
+- `name`: unique ignoring case. Use stable aliases and order to keep seats consistent. `project`: a public display label. Both are 1–32 ASCII characters, starting with a letter or digit; letters, digits, spaces, `_` and `-` only, no trailing space.
+- `room`: `code`, `research`, `lead`, `write`, `qa`, `kanban` or `vault`. These are visual themes, not connections to other apps.
+- `step`: `idle` for the lounge; `read`, `plan`, `build`, `write`, `test`, `review`, `sort` or `link` for work.
+- Use one writer. Replace the file atomically on changes and refresh it every 10 seconds **only while the source can confirm the state**. The browser polls roughly every two seconds. Invalid, stale or future-dated snapshots do not count as work. Times are local observation times, not task start times. The detail view keeps the last five observed step changes for the current project in memory.
+
+![A detail view with a public project alias and a test step](docs/detail.png)
+
+### Privacy
+
+The demo uses bundled art and synthetic data. Live mode requests only this local server. No telemetry, notebooks, raw prompts, keystrokes or command output are collected. **Display labels are not a secret filter.** Never use real credentials, confidential titles or personal information as labels. Only supply a dedicated regular file you control, outside version control. Do not select logs or config files. The server has no local-user authentication. Do not forward the port or use it on an untrusted shared machine. Review your own screenshots before sharing them.
+
+### Troubleshooting and tests
+
+- **No pictures:** extract the ZIP first and check that `art/` sits next to `index.html`.
+- **NO DATA:** check the file path, modification time, unique names and spelling of the four fields. Use the exact numeric address above, not a LAN address. If the port is occupied, do not stop an unfamiliar process.
+- **Backend tests:** `python -m unittest -v` runs against temporary files and a temporary loopback port. To check the UI, switch from two offices to zero, then seven, open a room and press Esc. No other services are needed.
