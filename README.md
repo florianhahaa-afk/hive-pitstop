@@ -9,14 +9,22 @@
 ## Try it in a minute
 
 1. On GitHub choose **Code → Download ZIP** and extract the whole folder.
-2. Open **`index.html`** in a modern browser. Keep `app.js`, `style.css` and `art/` beside it. No build, account, model, install or network connection is needed for the demo.
-3. Click **+** or **−** to change the number of offices. **All back** sends everyone to the lounge. Click a room or name for details, **Esc** to return, **DE** for German. The app respects reduced motion.
+2. Open **`index.html`** in a modern browser. Keep `app.js`, `extras.js`, `style.css` and `art/` beside it. No build, account, model, install or network connection is needed for the demo.
+3. Click **+** or **−** to change the number of offices. **All back** sends everyone to the lounge. **Subagent** shows a temporary helper room. **Pause** freezes speech, gestures and updates. Click a room or name for details, **Esc** to return, **DE** for German. The app respects reduced motion.
 
 These are fictional examples. The buttons only change the demo; they never start or stop real processes.
 
 | Between assignments | All seven at work |
 | --- | --- |
 | ![Seven robots in the lounge](docs/daf_tools-lounge.png) | ![Seven themed offices](docs/daf_tools-team.png) |
+
+## What the room shows
+
+- **Subagents get their own room.** They walk out of their parent's office, work beside it and leave when they are done. A row needs a `parent`, see [Snapshot contract](#snapshot-contract).
+- **Blocked work keeps a room open.** With `blocked` above zero an office stays, even at `idle`, until a fresh snapshot reports zero. Missing data shows **NO DATA**, never "resolved".
+- **Speech bubbles** repeat only the public labels: step, project and blocked count. Demo bubbles say "Demo".
+- **Lamps and idle gestures** are decoration, short and staggered. They stop with **Pause**, in a hidden tab and with reduced motion.
+- **Music** is optional. Paste a YouTube link and press Play. Nothing connects to YouTube before that; closing the panel removes the player. YouTube refuses playback in pages opened directly from disk, so use the local server for music.
 
 ## Building HIVE Agent
 
@@ -85,17 +93,19 @@ The badge switches to **LIVE**. Save the file with a different `step` to see an 
 ]
 ```
 
-- Write a complete UTF-8 array, 1–7 rows, at most 16 KiB, exactly four keys per row. See [example.json](example.json).
+- Write a complete UTF-8 array, 1–7 members plus subagents, at most 12 rows and 16 KiB, the four keys above in every row. See [example.json](example.json).
 - `name`: unique ignoring case. Use stable aliases and order to keep seats consistent. `project`: a public display label. Both are 1–32 ASCII characters, starting with a letter or digit; letters, digits, spaces, `_` and `-` only, no trailing space.
 - `room`: `code`, `research`, `lead`, `write`, `qa`, `kanban` or `vault`. These are visual themes, not connections to other apps.
 - `step`: `idle` for the lounge; `read`, `plan`, `build`, `write`, `test`, `review`, `sort` or `link` for work.
+- Optional `parent`: the `name` of a regular member. Marks a subagent. At `idle`, or once the row is gone, its room closes.
+- Optional `blocked`: whole number 0–999 of blocked tasks. Keep sending it until the blocker is really gone.
 - Use one writer. Replace the file atomically on changes and refresh it every 10 seconds **only while the source can confirm the state**. The browser polls roughly every two seconds. Invalid, stale or future-dated snapshots do not count as work. Times are local observation times, not task start times. The detail view keeps the last five observed step changes for the current project in memory.
 
 ![A detail view with a public project alias and a test step](docs/daf_tools-detail.png)
 
 ### Privacy
 
-The demo uses bundled art and synthetic data. Live mode requests only this local server. No telemetry, notebooks, raw prompts, keystrokes or command output are collected. **Display labels are not a secret filter.** Never use real credentials, confidential titles or personal information as labels. Only supply a dedicated regular file you control, outside version control. Do not select logs or config files. The server has no local-user authentication. Do not forward the port or use it on an untrusted shared machine. Review your own screenshots before sharing them.
+The demo uses bundled art and synthetic data. Live mode requests only this local server. The one exception is the optional music player: after you press Play, your browser loads `youtube-nocookie.com` and YouTube sees that request. No telemetry, notebooks, raw prompts, keystrokes or command output are collected. **Display labels are not a secret filter.** Never use real credentials, confidential titles or personal information as labels. Only supply a dedicated regular file you control, outside version control. Do not select logs or config files. The server has no local-user authentication. Do not forward the port or use it on an untrusted shared machine. Review your own screenshots before sharing them.
 
 ### Troubleshooting and tests
 

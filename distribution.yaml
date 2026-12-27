@@ -1,5 +1,5 @@
 name: building-hive-agent
-version: 1.0.0
+version: 1.1.0
 description: "Building HIVE Agent: set up and verify HIVE Pit Stop together, one step at a time."
 author: HIVE Pit Stop
 hermes_requires: ">=1.1.0"
@@ -9,6 +9,7 @@ distribution_owned:
   - server.py
   - index.html
   - app.js
+  - extras.js
   - style.css
   - art
   - example.json

@@ -6,6 +6,7 @@
 !index.html
 !style.css
 !app.js
+!extras.js
 !example.json
 !server.py
 !test_server.py

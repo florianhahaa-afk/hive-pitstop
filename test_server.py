@@ -52,6 +52,19 @@ class TestBoard(unittest.TestCase):
             self.assertEqual(code, 503)
             self.assertNotIn(b'CANARY', data)
 
+    def test_subagents_and_blockers(self):
+        boss = self.board[0]['name']
+        helper = dict(name='Helper 1', room='code', project='Orbit', step='read', parent=boss)
+        good = [*self.board, helper, {**self.board[0], 'name': 'Helper 2', 'parent': boss.upper()}]
+        good[5] = {**good[5], 'blocked': 2}
+        self.assertTrue(server.valid_team(good))
+        self.assertFalse(server.valid_team([helper]), 'parent must exist')
+        self.assertFalse(server.valid_team([*self.board, helper, {**helper, 'name': 'Deep', 'parent': 'Helper 1'}]))
+        self.assertFalse(server.valid_team([*self.board, *({**helper, 'name': f'H{i}'} for i in range(6))]))
+        for bad in (-1, True, '2', 1000, 1.5):
+            self.assertFalse(server.valid_team([{**self.board[0], 'blocked': bad}]))
+        self.assertFalse(server.valid_team([{**self.board[0], 'parent': '<x>'}]))
+
     def test_expiry(self):
         self.assertIsNone(server.snapshot(self.file, time.time()+31))
         self.assertIsNone(server.snapshot(self.file, time.time()-2))

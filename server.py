@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ROOMS = ('code', 'research', 'lead', 'write', 'qa', 'kanban', 'vault')
 STEPS = ('idle', 'read', 'plan', 'build', 'write', 'test', 'review', 'sort', 'link')
-FILES = {'/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js',
+KEYS = {'name', 'room', 'project', 'step'}
+FILES = {'/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/extras.js': 'extras.js',
          **{f'/art/{s}.webp': f'art/{s}.webp' for s in (*ROOMS, 'pit')}}
 MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
         '.css': 'text/css', '.webp': 'image/webp'}
@@ -22,11 +23,16 @@ def label(value):
 
 
 def valid_team(team):
-    if not isinstance(team, list) or not 1 <= len(team) <= 7:
+    if not isinstance(team, list) or not 1 <= len(team) <= 12:
         return False
     seen = set()
+    members = {}
     for row in team:
-        if not isinstance(row, dict) or set(row) != {'name', 'room', 'project', 'step'}:
+        if not isinstance(row, dict) or not KEYS <= set(row) <= KEYS | {'parent', 'blocked'}:
+            return False
+        if 'parent' in row and not label(row['parent']):
+            return False
+        if 'blocked' in row and (type(row['blocked']) is not int or not 0 <= row['blocked'] <= 999):
             return False
         if not label(row['name']) or not label(row['project']):
             return False
@@ -36,7 +42,11 @@ def valid_team(team):
         if key in seen:
             return False
         seen.add(key)
-    return True
+        members[key] = row
+    # Up to seven regular members; every subagent must belong to one of them.
+    regular = {key for key, row in members.items() if 'parent' not in row}
+    return 1 <= len(regular) <= 7 and all(
+        row['parent'].lower() in regular for row in members.values() if 'parent' in row)
 
 
 def snapshot(path, now):
@@ -67,8 +77,8 @@ class Board(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Referrer-Policy', 'no-referrer')
-        self.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
+        self.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(data)
 
