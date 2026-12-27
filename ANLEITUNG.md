@@ -1,6 +1,6 @@
 # HIVE · Pit Stop – Anleitung
 
-[English](README.md) · [Beispieldaten](example.json)
+[English](README.md) · [Mit Hermes einrichten](#building-hive-agent) · [Beispieldaten](example.json)
 
 Ein bis sieben Agenten, Skripte oder Aufgaben teilen sich eine Lounge. Sobald jemand arbeitet, erscheint ein Büro mit Projektname und eigenem Weg. Ein Klick zeigt den gemeldeten Schritt. Wenn die Arbeit endet, kehrt die Figur in den Pit Stop zurück.
 
@@ -17,6 +17,45 @@ Die Demo nutzt erfundene Namen und Aufträge. Sie startet keine KI und steuert k
 | Pause | Sieben Büros |
 | --- | --- |
 | ![Alle im Pit Stop](docs/daf_tools-lounge.png) | ![Alle bei der Arbeit](docs/daf_tools-team.png) |
+
+## Building HIVE Agent
+
+Der optionale **Einrichtungsassistent für Hermes** stellt eine Frage nach der anderen. Er hilft bei Fehlern und fragt zum Schluss nach, ob du das Ergebnis im Browser siehst. Du entscheidest, ob du die **Demo**, **einzelne Meldungen von Hermes** oder **Live-Daten deines eigenen Programms** sehen willst. Ohne Hermes funktioniert der Betrachter weiterhin wie bisher.
+
+Mit Hermes ab 1.1.0 und Git: Lies zuerst die [Aufgaben des Assistenten](SOUL.md) und den [Paketinhalt](distribution.yaml). Führe die Befehle einzeln aus. Bestätige die Installation und wähle dein Modell im eigenen Terminal. Nur der Chat verwendet deinen Modellanbieter, nicht die Anzeige.
+
+```sh
+hermes profile install github.com/florianhahaa-afk/hive-pitstop
+hermes -p building-hive-agent model
+hermes -p building-hive-agent chat
+```
+
+Schreib im Chat: **„Richte HIVE Schritt für Schritt mit mir ein.“** Das Profil enthält die Anzeige bereits. Es erstellt keine weiteren Agenten und startet keine Überwachung. Ist das Profil schon installiert, öffne einfach wieder den Chat.
+
+**Du hast Hermes und das entpackte ZIP schon?** Öffne den Ordner in deinem bestehenden Hermes-Chat und schreib: „Lies SOUL.md in diesem Ordner und richte HIVE Schritt für Schritt mit mir ein.“ Dafür brauchst du kein zusätzliches Profil.
+
+<details>
+<summary>Live-Anzeige prüfen, stoppen und wieder starten</summary>
+
+Nutze den entpackten Ordner oder den Profilpfad aus `hermes profile show building-hive-agent`. Für Live brauchst du Python ab 3.10, je nach System `python3` oder `py -3` statt `python`.
+
+```sh
+python building_hive.py doctor
+python building_hive.py serve
+```
+
+Lass das Terminal offen. Öffne `http://127.0.0.1:8765/#live` auf demselben Rechner. Probiere im zweiten Terminal im selben Ordner eine Testmeldung mit einem öffentlichen Kürzel:
+
+```sh
+python building_hive.py report --member Builder qa Setup test
+python building_hive.py check
+```
+
+Jetzt sollten **LIVE** und das Büro von Builder erscheinen. Wiederhole die Meldung mit `idle` statt `test` für die Rückkehr zur Lounge. Jede Meldung ersetzt `local/hive-report.json` vollständig. Für bis zu sieben Mitglieder wiederholst du `--member NAME RAUM PROJEKT SCHRITT` im selben Befehl. **KEINE DATEN nach 30 Sekunden** bedeutet: keine neue Meldung, nicht Pause. Hermes sendet nur einzelne Meldungen und erkennt laufende Agenten nicht automatisch. Die letzte Datei bleibt auf dem Rechner.
+
+Für ein vorhandenes Programm hängst du stattdessen an **beide** Befehle `serve` und `check` die Option `--source "board.local.json"` mit deinem eigenen Dateipfad an. Nutze dafür nicht `report`. Prüfe, ob eine echte Änderung aus deinem Programm im Browser ankommt. `doctor` nutzt eine temporäre Testanzeige. `check` vergleicht Dateien und aktuellen Status mit dem laufenden Server, nicht mit dem Bild im Browser. **Strg+C** beendet den Server. Zum Neustart denselben `serve`-Befehl wiederholen.
+
+</details>
 
 ## Eigene Daten lokal anzeigen
 

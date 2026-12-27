@@ -9,6 +9,10 @@
 !example.json
 !server.py
 !test_server.py
+!distribution.yaml
+!SOUL.md
+!building_hive.py
+!test_builder.py
 !art/
 !art/*.webp
 !docs/

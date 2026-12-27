@@ -21,6 +21,24 @@ def label(value):
     return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 _-]{0,31}', value) and value == value.strip()
 
 
+def valid_team(team):
+    if not isinstance(team, list) or not 1 <= len(team) <= 7:
+        return False
+    seen = set()
+    for row in team:
+        if not isinstance(row, dict) or set(row) != {'name', 'room', 'project', 'step'}:
+            return False
+        if not label(row['name']) or not label(row['project']):
+            return False
+        if row['room'] not in ROOMS or row['step'] not in STEPS:
+            return False
+        key = row['name'].lower()
+        if key in seen:
+            return False
+        seen.add(key)
+    return True
+
+
 def snapshot(path, now):
     """Publish only the small display contract. Invalid or expired means unavailable."""
     try:
@@ -32,20 +50,8 @@ def snapshot(path, now):
         if not 0 <= age < 30 or len(raw) > 16384:
             return None
         team = json.loads(raw.decode('utf-8'))
-        if not isinstance(team, list) or not 1 <= len(team) <= 7:
+        if not valid_team(team):
             return None
-        seen = set()
-        for row in team:
-            if not isinstance(row, dict) or set(row) != {'name', 'room', 'project', 'step'}:
-                return None
-            if not label(row['name']) or not label(row['project']):
-                return None
-            if row['room'] not in ROOMS or row['step'] not in STEPS:
-                return None
-            key = row['name'].lower()
-            if key in seen:
-                return None
-            seen.add(key)
         return {'team': team, 'ttl': int((30 - age) * 1000)}
     except (OSError, ValueError, RecursionError):
         return None

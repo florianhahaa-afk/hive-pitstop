@@ -2,7 +2,7 @@
 
 **See who’s working without streaming anyone’s terminal.** A local dashboard for one to seven agents, scripts or jobs. Idle teammates gather in a lounge. When work starts, a bridge and a project office appear. Open an office to see the current step and recent changes.
 
-[Deutsche Anleitung](ANLEITUNG.md) · [Local status format](#connect-your-own-tools) · [Privacy](#privacy)
+[Deutsche Anleitung](ANLEITUNG.md) · [Set up with Hermes](#building-hive-agent) · [Local status format](#connect-your-own-tools) · [Privacy](#privacy)
 
 ![Two project offices connected to the central lounge, with five idle robots](docs/daf_tools-overview.png)
 
@@ -17,6 +17,45 @@ These are fictional examples. The buttons only change the demo; they never start
 | Between assignments | All seven at work |
 | --- | --- |
 | ![Seven robots in the lounge](docs/daf_tools-lounge.png) | ![Seven themed offices](docs/daf_tools-team.png) |
+
+## Building HIVE Agent
+
+Want someone to walk you through setup? This optional **Hermes Agent profile** asks one question at a time, checks the board, helps resolve errors and waits for you to confirm what you see. Choose the **offline demo**, **explicit Hermes reports**, or **a live feed from your own tool**. You can still use the viewer without Hermes.
+
+With Hermes 1.1.0+ and Git installed, run these commands one at a time. Review the [profile instructions](SOUL.md) and [package contents](distribution.yaml) first. Confirm the installation, then choose your model in your own terminal. The chat uses your model provider; the viewer itself does not.
+
+```sh
+hermes profile install github.com/florianhahaa-afk/hive-pitstop
+hermes -p building-hive-agent model
+hermes -p building-hive-agent chat
+```
+
+Start with **“Set up HIVE with me.”** The profile includes the viewer. No second checkout, automatic worker creation or background monitoring. If already installed, start the chat again rather than forcing a reinstall.
+
+**Already have Hermes and the extracted ZIP?** Open the folder in your existing Hermes session. Say: “Read SOUL.md in this folder and guide me through HIVE setup, one step at a time.” No new profile needed.
+
+<details>
+<summary>Live checks, restarting and stopping</summary>
+
+Run these from the extracted folder or the profile path shown by `hermes profile show building-hive-agent`. Live mode requires Python 3.10+. Use `python3` or `py -3` if needed.
+
+```sh
+python building_hive.py doctor
+python building_hive.py serve
+```
+
+Keep the terminal open. Open `http://127.0.0.1:8765/#live` on the same computer. In a second terminal in the same folder, try a public test label:
+
+```sh
+python building_hive.py report --member Builder qa Setup test
+python building_hive.py check
+```
+
+Look for **LIVE** and the Builder office. Repeat the report with `idle` instead of `test` to return to the lounge. A report replaces `local/hive-report.json` completely; repeat `--member NAME ROOM PROJECT STEP` in the same command for up to seven members. **NO DATA after 30 seconds** means no new observation, not idle. Reports are explicit, not automatic tracking. The last file remains on disk.
+
+For an existing writer add `--source "board.local.json"` (your own snapshot path) to **both** `serve` and `check` instead. Do not use `report` for that feed. Confirm an actual change from the writer in the browser. `doctor` uses a temporary test board; `check` compares local assets and the fresh snapshot with the running viewer, not the browser display. Stop with **Ctrl+C**; repeat the same `serve` command to restart.
+
+</details>
 
 ## Connect your own tools
 
