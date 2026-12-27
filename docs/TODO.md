@@ -12,3 +12,8 @@ Status: offen. Ursache und konkrete Fehlerbilder noch nicht verifiziert; keine I
 - [ ] **Dot:** Darstellung und tatsächliche Statuszuordnung im HIVE nacharbeiten und verifizieren.
 - [ ] **Hermes.bot:** Darstellung und tatsächliche Statuszuordnung im HIVE nacharbeiten und verifizieren.
 - [ ] Beide getrennt mit echten Statusänderungen prüfen; keine Demo-Daten als Live-Nachweis verwenden.
+
+## Kanban-Raum / Kanban room
+
+- [ ] **Erinnerung (27.12.2026):** Kanban-Raum offen und sichtbar lassen, solange mindestens eine zugehörige Aufgabe blockiert ist. Erst wenn die Blockierung tatsächlich aufgehoben ist, darf der Raum nach dem normalen Statusablauf wieder schließen bzw. in den Pit Stop zurückkehren.
+- [ ] Test: blockiert → Raum bleibt sichtbar; weiterhin blockiert → bleibt offen; Blockierung aufgehoben → normaler Statuswechsel. Fehlende oder veraltete Live-Daten nicht fälschlich als aufgehobene Blockierung behandeln.
