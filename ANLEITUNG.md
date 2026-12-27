@@ -9,7 +9,7 @@ Ein bis sieben Agenten, Skripte oder Aufgaben teilen sich eine Lounge. Sobald je
 ## Ohne Installation ausprobieren
 
 1. Auf GitHub **Code → Download ZIP** wählen. Das ZIP vollständig entpacken.
-2. **`index.html`** im Browser öffnen und oben auf **DE** klicken. `art/`, `app.js`, `extras.js` und `style.css` müssen im selben Ordner bleiben. Die Demo läuft offline.
+2. **`index.html`** im Browser öffnen und oben auf **DE** klicken. `art/`, `app.js`, `extras.js`, `bar.js`, `gestures.js` und `style.css` müssen im selben Ordner bleiben. Die Demo läuft offline.
 3. Mit **+** und **−** Büros öffnen und schließen. **Zurück** bringt alle in die Lounge. **Unteragent** zeigt einen Helferraum, **Pause** hält Sprechblasen, Gesten und Aktualisierung an. Ein Klick auf Büro oder Name öffnet die Details. **Esc** schließt sie.
 
 Die Demo nutzt erfundene Namen und Aufträge. Sie startet keine KI und steuert keine Programme.
@@ -24,7 +24,7 @@ Die Demo nutzt erfundene Namen und Aufträge. Sie startet keine KI und steuert k
 - **Blockierte Arbeit hält den Raum offen.** Mit `blocked` größer als 0 bleibt das Büro auch bei `idle` stehen, bis eine frische Meldung 0 nennt. Fehlende Daten zeigen **KEINE DATEN** und gelten nie als erledigt.
 - **Sprechblasen** wiederholen nur die öffentlichen Angaben: Schritt, Projekt, Zahl der Blockaden. In der Demo steht „Demo“ davor.
 - **Lichter und kleine Gesten** sind Dekoration. Sie ruhen bei **Pause**, im verdeckten Tab und bei reduzierter Bewegung.
-- **Musik** ist freiwillig: YouTube-Link einfügen und Abspielen drücken. Erst dann verbindet sich der Browser mit YouTube. Schließen entfernt den Player. Bei direkt von der Platte geöffneter Seite lehnt YouTube die Wiedergabe ab; nutze dafür den lokalen Server.
+- **Der Monitor in der Bar spielt Musik.** Anklicken, YouTube-Link einfügen, Abspielen drücken. Ein weiterer Klick auf den Monitor verkleinert den Player an die Wand, das Lied läuft weiter. Ton, Lautstärke und Links merkt sich nur dieser Browser. Vor Abspielen oder Einschalten verbindet sich nichts mit YouTube, **Ausschalten** entfernt den Player. Bei direkt von der Platte geöffneter Seite lehnt YouTube die Wiedergabe ab; nutze dafür den lokalen Server.
 
 ## Building HIVE Agent
 

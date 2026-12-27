@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ROOMS = ('code', 'research', 'lead', 'write', 'qa', 'kanban', 'vault')
 STEPS = ('idle', 'read', 'plan', 'build', 'write', 'test', 'review', 'sort', 'link')
 KEYS = {'name', 'room', 'project', 'step'}
-FILES = {'/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/extras.js': 'extras.js',
+FILES = {'/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/extras.js': 'extras.js', '/bar.js': 'bar.js', '/gestures.js': 'gestures.js',
          **{f'/art/{s}.webp': f'art/{s}.webp' for s in (*ROOMS, 'pit')}}
 MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
         '.css': 'text/css', '.webp': 'image/webp'}

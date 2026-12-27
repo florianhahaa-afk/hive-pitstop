@@ -9,7 +9,7 @@
 ## Try it in a minute
 
 1. On GitHub choose **Code → Download ZIP** and extract the whole folder.
-2. Open **`index.html`** in a modern browser. Keep `app.js`, `extras.js`, `style.css` and `art/` beside it. No build, account, model, install or network connection is needed for the demo.
+2. Open **`index.html`** in a modern browser. Keep `app.js`, `extras.js`, `bar.js`, `gestures.js`, `style.css` and `art/` beside it. No build, account, model, install or network connection is needed for the demo.
 3. Click **+** or **−** to change the number of offices. **All back** sends everyone to the lounge. **Subagent** shows a temporary helper room. **Pause** freezes speech, gestures and updates. Click a room or name for details, **Esc** to return, **DE** for German. The app respects reduced motion.
 
 These are fictional examples. The buttons only change the demo; they never start or stop real processes.
@@ -24,7 +24,7 @@ These are fictional examples. The buttons only change the demo; they never start
 - **Blocked work keeps a room open.** With `blocked` above zero an office stays, even at `idle`, until a fresh snapshot reports zero. Missing data shows **NO DATA**, never "resolved".
 - **Speech bubbles** repeat only the public labels: step, project and blocked count. Demo bubbles say "Demo".
 - **Lamps and idle gestures** are decoration, short and staggered. They stop with **Pause**, in a hidden tab and with reduced motion.
-- **Music** is optional. Paste a YouTube link and press Play. Nothing connects to YouTube before that; closing the panel removes the player. YouTube refuses playback in pages opened directly from disk, so use the local server for music.
+- **The bar monitor plays music.** Click it, paste a YouTube link and press Play. Click the monitor again to shrink the player onto the wall while the song continues. Sound, volume and your links are remembered in this browser only. Nothing connects to YouTube before you press Play or Switch on; **Switch off** removes the player. YouTube refuses playback in pages opened directly from disk, so use the local server for music.
 
 ## Building HIVE Agent
 

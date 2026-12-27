@@ -115,7 +115,7 @@ function render(animate=false) {
   const n=shown.filter(active).length, {x,y,size,boxes}=layout(n);
   const focus=document.activeElement, key=focus?.dataset.name, inFooter=focus?.closest('footer');
   const old=new Map(positions);positions.clear();
-  for(const item of map.querySelectorAll(':scope > :not(#pit,#lamps)'))item.remove();
+  for(const item of map.querySelectorAll(':scope > :not(#pit,#lamps,#bar)'))item.remove();
   $('crew').replaceChildren();
   $('source').textContent=live?(team.length?'LIVE':t('NO DATA','KEINE DATEN')):'DEMO';
   $('source').classList.toggle('live',live&&team.length>0);
@@ -125,7 +125,7 @@ function render(animate=false) {
   $('less').setAttribute('aria-label',t('Remove office','Büro entfernen'));
   $('more').disabled=count>=sample.length;
   $('less').disabled=$('rest').disabled=!count;
-  for(const id of ['pit','lamps'])locate($(id),x,y,size,size*.84);
+  for(const id of ['pit','lamps','bar'])locate($(id),x,y,size,size*.84);
   $('helper').textContent=t('Subagent','Unteragent');$('helper').setAttribute('aria-pressed',helper);
   $('music').textContent=t('Music','Musik');$('pause').textContent=paused?t('Resume','Weiter'):'Pause';
   let i=0, seat=0;
@@ -164,7 +164,7 @@ function render(animate=false) {
     move({room:was.room,step:'build'},was.xy,home,ghost);
   }
   for(const r of shown)Object.assign(positions.get(r.name),{sub:r.parent,room:r.room});
-  Extras.clear();
+  Extras.clear();Bar.draw();
   if(modal.open)describe();
 }
 function update(rows) {
@@ -224,9 +224,10 @@ function chat() {
   return [[waiting[a].name,r?t(`What is ${r.name} doing?`,`Was macht ${r.name}?`):t('Anyone working?','Arbeitet gerade jemand?')],
     [waiting[b].name,r?words[stepOf(r)][+de]+' · '+(r.blocked||r.project):t('No active task reported','Keine laufende Aufgabe gemeldet')]];
 }
-$('music').onclick=()=>Extras.player();
+$('music').onclick=()=>Bar.toggle();
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?t('Resume','Weiter'):'Pause';if(paused)Extras.clear()};
 new ResizeObserver(()=>render()).observe(map);
+Bar.start($('bar'),t);
 Extras.start({map,lamps:$('lamps'),t,quiet:()=>paused||modal.open||!team.length,
-  crew:()=>team.filter(r=>positions.has(r.name)).map(r=>({...positions.get(r.name),name:r.name,ink:palette[r.room],idle:!active(r),text:(live?'':'Demo · ')+sentence(r)})),
+  crew:()=>team.filter(r=>positions.has(r.name)).map(r=>({...positions.get(r.name),name:r.name,ink:palette[r.room],idle:!active(r),blocked:r.blocked>0,text:(live?'':'Demo · ')+sentence(r)})),
   chat:()=>chat()?.map(([who,text])=>[who,(live?'':'Demo · ')+text])});

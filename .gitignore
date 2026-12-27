@@ -7,6 +7,8 @@
 !style.css
 !app.js
 !extras.js
+!bar.js
+!gestures.js
 !example.json
 !server.py
 !test_server.py
