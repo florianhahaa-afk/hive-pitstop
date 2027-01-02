@@ -52,6 +52,15 @@ class TestBoard(unittest.TestCase):
             self.assertEqual(code, 503)
             self.assertNotIn(b'CANARY', data)
 
+    def test_info_is_strict(self):
+        info = dict(line='2 Abos', note='Ö ok', plan=[dict(time='07:41', text='Zahlen', state='next')],
+                    stats=[dict(label='Abos', value='2')], top=[dict(label='Folge 9', value='89')])
+        self.assertTrue(server.valid_team([{**self.board[0], 'info': info}]))
+        for bad in [dict(x='1'), dict(line=''), dict(line='a\nb'), dict(note='x' * 141), dict(stats=[dict(label='a')]),
+                    dict(stats=[dict(label='a', value=2)]), dict(top=info['top'] * 9), dict(plan='x'),
+                    dict(plan=[dict(time='7:41', text='a', state='next')]), dict(plan=[dict(time='07:41', text='a', state='x')]), []]:
+            self.assertFalse(server.valid_team([{**self.board[0], 'info': bad}]), bad)
+
     def test_subagents_and_blockers(self):
         boss = self.board[0]['name']
         helper = dict(name='Helper 1', room='code', project='Orbit', step='read', parent=boss)

@@ -15,6 +15,7 @@ const palette = {
 };
 const words = {
   blocked:['Blocked','Blockiert'],
+  waiting:['Waiting for the next task','Wartet auf die nächste Aktion'],
   idle:['Pit Stop','Pit Stop'], read:['Reading sources','Quellen lesen'],
   plan:['Planning','Planen'], build:['Building','Umsetzen'], write:['Writing','Schreiben'],
   test:['Running tests','Tests ausführen'], review:['Reviewing','Prüfen'],
@@ -29,8 +30,10 @@ let de=false, count=2, helper=false, paused=false, team=[], selected='', previou
 const log = new Map(), positions = new Map();
 const t = (en,ger) => de ? ger : en;
 // A room with blocked work stays open. Only a fresh report without the blocker may close it.
-const active = row => row.step !== 'idle' || row.blocked > 0;
-const stepOf = row => row.step==='idle' && row.blocked>0 ? 'blocked' : row.step;
+// A room with a day plan (info) stays open too, but says that it is waiting.
+const active = row => row.step !== 'idle' || row.blocked > 0 || !!row.info;
+const stepOf = row => row.step!=='idle' ? row.step : row.blocked>0 ? 'blocked' : row.info ? 'waiting' : 'idle';
+const planWords = {done:['done','erledigt'],running:['running','läuft'],next:['next','als Nächstes'],open:['later','später'],missed:['did not run','nicht gelaufen'],failed:['failed','fehlgeschlagen']};
 function make(tag, cls, text='') {
   const node=document.createElement(tag);
   node.className=cls;
@@ -58,6 +61,7 @@ function describe() {
   $('title').textContent=row.name;
   $('project').textContent=active(row)?row.project:'Pit Stop';
   $('step').textContent='› '+words[stepOf(row)][+de]+(row.blocked?' · '+row.blocked+' '+t('blocked','blockiert'):'');
+  showInfo(row.info);
   $('history').replaceChildren();
   for(const entry of log.get(row.name)||[]) {
     $('history').append(make('li','',entry.time+'  ·  '+words[entry.step][+de]));
@@ -65,6 +69,22 @@ function describe() {
   $('hint').textContent=live?t('Changes seen in this tab. No raw commands.','Änderungen in diesem Tab. Keine Rohbefehle.'):
     t('Sample activity only. No agents are running.','Beispieldaten. Es laufen keine Agenten.');
   $('close').textContent='← '+t('Back to Hive','Zurück zur Übersicht');
+}
+function showInfo(info) {
+  const box=$('info');box.replaceChildren();box.hidden=!info;modal.classList.toggle('wide',!!info);
+  if(!info)return;
+  if(info.note)box.append(make('p','note',info.note));
+  const part=(title,rows,draw)=>{
+    if(!rows?.length)return;
+    const section=make('section',''), list=make('ul','');
+    section.append(make('h3','',title),list);rows.forEach(r=>list.append(draw(r)));box.append(section);
+  };
+  const pair=r=>{const li=make('li','pair');li.append(make('span','',r.label),make('b','',r.value));return li};
+  part(t('Day plan','Tagesplan'),info.plan,r=>{
+    const li=make('li','plan '+r.state);li.append(make('time','',r.time),make('span','',r.text),make('em','',planWords[r.state][+de]));return li;
+  });
+  part(t('Channel','Kanal'),info.stats,pair);
+  part(t('Most watched','Meistgesehen'),info.top,pair);
 }
 $('close').onclick=()=>modal.close();
 modal.onclose=()=>{selected=''};
@@ -136,6 +156,7 @@ function render(animate=false) {
     const b=station(r,busy?'office':'seat','');
     let cx,cy;
     if(busy) {
+      if(r.info)b.classList.add('info');
       const box=boxes[i++];[cx,cy]=box;
       const link=make('div','bridge');
       const angle=Math.atan2(cy-y,cx-x);
@@ -145,6 +166,7 @@ function render(animate=false) {
       const art=make('img','');art.alt='';art.src='art/'+r.room+'.webp';
       const caption=make('span','tag');
       caption.append(make('b','',r.name),make('small','',r.blocked?r.blocked+' '+t('blocked','blockiert'):r.parent?t('for ','für ')+r.parent:r.project));
+      if(r.info?.line)caption.append(make('small','',r.info.line));
       b.classList.toggle('blocked',r.blocked>0);b.classList.toggle('sub',!!r.parent);
       b.append(art,make('i','glow'),caption);locate(b,...box);
       if(travel)b.classList.add('enter');
@@ -205,6 +227,7 @@ $('language').onclick=()=>{
   de=!de;document.documentElement.lang=de?'de':'en';$('language').textContent=de?'EN':'DE';render();
 };
 $('rest').hidden=$('less').hidden=$('more').hidden=$('helper').hidden=live;
+if(live&&navigator.language.startsWith('de'))$('language').click();
 if(live){update([]);refresh()}
 else {
   $('rest').onclick=()=>demo(0);$('less').onclick=()=>demo(count-1);$('more').onclick=()=>demo(count+1);
@@ -214,6 +237,7 @@ else {
 // Speech uses only the public display labels: name, project, step and the blocked count.
 function sentence(r) {
   if(r.blocked)return t(`${r.blocked} blocked. I keep this room open.`,`${r.blocked} blockiert. Ich lasse den Raum offen.`);
+  if(r.step==='idle'&&r.info)return r.info.line||words.waiting[+de];
   if(!active(r))return t('Ready for the next task','Bereit für die nächste Aufgabe');
   return words[r.step][+de]+' · '+r.project;
 }

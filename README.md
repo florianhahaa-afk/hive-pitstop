@@ -99,6 +99,7 @@ The badge switches to **LIVE**. Save the file with a different `step` to see an 
 - `step`: `idle` for the lounge; `read`, `plan`, `build`, `write`, `test`, `review`, `sort` or `link` for work.
 - Optional `parent`: the `name` of a regular member. Marks a subagent. At `idle`, or once the row is gone, its room closes.
 - Optional `blocked`: whole number 0–999 of blocked tasks. Keep sending it until the blocker is really gone.
+- Optional `info`: keeps the office open and adds a day plan and figures to its detail view. `line` and `note` are text (up to 140 characters). `plan` holds up to 8 rows of `time` (`HH:MM`), `text` and `state` (`done`, `running`, `next`, `open`, `missed`, `failed`). `stats` and `top` hold up to 8 rows of `label` and `value`. All values are printable strings, up to 90 characters in rows.
 - Use one writer. Replace the file atomically on changes and refresh it every 10 seconds **only while the source can confirm the state**. The browser polls roughly every two seconds. Invalid, stale or future-dated snapshots do not count as work. Times are local observation times, not task start times. The detail view keeps the last five observed step changes for the current project in memory.
 
 ![A detail view with a public project alias and a test step](docs/daf_tools-detail.png)

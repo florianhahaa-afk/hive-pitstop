@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ROOMS = ('code', 'research', 'lead', 'write', 'qa', 'kanban', 'vault')
 STEPS = ('idle', 'read', 'plan', 'build', 'write', 'test', 'review', 'sort', 'link')
+PLAN = ('done', 'running', 'next', 'open', 'missed', 'failed')
 KEYS = {'name', 'room', 'project', 'step'}
 FILES = {'/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/extras.js': 'extras.js', '/bar.js': 'bar.js', '/gestures.js': 'gestures.js',
          **{f'/art/{s}.webp': f'art/{s}.webp' for s in (*ROOMS, 'pit')}}
@@ -22,13 +23,34 @@ def label(value):
     return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 _-]{0,31}', value) and value == value.strip()
 
 
+def line(value, size=90):
+    return isinstance(value, str) and 0 < len(value) <= size and value.isprintable()
+
+
+def valid_info(info):
+    """Optional day plan and figures for one office. Display text only, strict shape."""
+    if not isinstance(info, dict) or not set(info) <= {'line', 'note', 'plan', 'stats', 'top'}:
+        return False
+    if any(key in info and not line(info[key], 140) for key in ('line', 'note')):
+        return False
+    for key, fields in (('plan', {'time', 'text', 'state'}), ('stats', {'label', 'value'}), ('top', {'label', 'value'})):
+        rows = info.get(key, [])
+        if not isinstance(rows, list) or len(rows) > 8:
+            return False
+        if not all(isinstance(r, dict) and set(r) == fields and all(line(v) for v in r.values()) for r in rows):
+            return False
+    return all(r['state'] in PLAN and re.fullmatch(r'[0-2][0-9]:[0-5][0-9]', r['time']) for r in info.get('plan', []))
+
+
 def valid_team(team):
     if not isinstance(team, list) or not 1 <= len(team) <= 12:
         return False
     seen = set()
     members = {}
     for row in team:
-        if not isinstance(row, dict) or not KEYS <= set(row) <= KEYS | {'parent', 'blocked'}:
+        if not isinstance(row, dict) or not KEYS <= set(row) <= KEYS | {'parent', 'blocked', 'info'}:
+            return False
+        if 'info' in row and not valid_info(row['info']):
             return False
         if 'parent' in row and not label(row['parent']):
             return False
